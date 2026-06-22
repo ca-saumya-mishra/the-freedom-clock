@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="28%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0b0d" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+
+  <!-- clock motif -->
+  <g transform="translate(940 315)" fill="none" stroke="#34d399">
+    <circle r="190" stroke-opacity="0.18" stroke-width="2" />
+    <circle r="150" stroke-opacity="0.10" stroke-width="2" />
+    <line x1="0" y1="0" x2="0" y2="-120" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round" />
+    <line x1="0" y1="0" x2="92" y2="52" stroke="#5eead4" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round" />
+    <circle r="9" fill="#5eead4" stroke="none" />
+  </g>
+
+  <text x="80" y="120" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#9aa3af">THE FREEDOM CLOCK</text>
+
+  <text x="80" y="142" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2" fill="#34d399">FINANCIAL INDEPENDENCE</text>
+
+  <text x="76" y="300" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="800" fill="#e9ebee">Find the age you</text>
+  <text x="76" y="396" font-family="Helvetica, Arial, sans-serif" font-size="92" font-weight="800" fill="#e9ebee">could stop working.</text>
+
+  <rect x="80" y="436" width="64" height="5" rx="2.5" fill="#34d399" />
+
+  <text x="80" y="500" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#aab2bd">Honest retirement math. Real returns. Every</text>
+  <text x="80" y="540" font-family="Helvetica, Arial, sans-serif" font-size="32" font-weight="500" fill="#aab2bd">assumption shown. Free, private, no signup.</text>
+</svg>

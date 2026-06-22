@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import { FreedomClock } from '../islands/FreedomClock';
+---
+
+<Base>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#34d399" stroke-width="2.5"></circle>
+          <path d="M16 16 V8" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M16 16 L22 19" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="1.7" fill="#6ee7b7"></circle>
+        </svg>
+        The Freedom Clock
+      </a>
+      <nav class="nav">
+        <a href="#tool">The tool</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#method">Method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-band">
+      <div class="shell">
+        <div class="hero-eyebrow-row">
+          <span class="pill pill--accent">Debit work. Credit freedom.</span>
+          <span class="pill">Audited by maths, not vibes</span>
+          <span class="pill">Your ledger stays in this tab</span>
+        </div>
+        <h1 class="hero-title">When can you <span class="accent-text">stop working?</span></h1>
+        <p class="hero-sub">
+          Drag three sliders and watch the year you could live off your investments. Honest,
+          source-cited math in rupees - the kind most calculators quietly get wrong.
+        </p>
+        <FreedomClock client:load />
+      </div>
+    </section>
+
+    <section class="section" id="concepts" data-reveal>
+      <div class="shell">
+        <p class="kicker">The concepts behind your number</p>
+        <h2>Eight ideas worth knowing</h2>
+        <p class="prose">
+          The clock is simple on top and rigorous underneath. Here is exactly what is moving when
+          you drag a slider - no jargon, no hand-waving.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <span class="card__num">1</span>
+            <h3>Savings rate</h3>
+            <p>
+              The share of income you keep and invest. It moves your freedom date far more than the
+              return you assume - earning more helps, but spending less helps twice (you need a
+              smaller corpus and you build it faster).
+            </p>
+            <code class="card__formula">savings rate = (income - spending) / income</code>
+          </div>
+          <div class="card">
+            <span class="card__num">2</span>
+            <h3>The FI number (25x to 33x)</h3>
+            <p>
+              Your freedom number is your yearly spending divided by your withdrawal rate - about
+              33x at a cautious 3%, or 25x at 4%. Spend 9 lakh a year? You need roughly 3 crore at
+              3%.
+            </p>
+            <code class="card__formula">freedom number = annual spending / withdrawal rate</code>
+          </div>
+          <div class="card">
+            <span class="card__num">3</span>
+            <h3>Safe withdrawal rate</h3>
+            <p>
+              How much of the corpus you can draw each year, inflation-adjusted, and very likely
+              never run out. Lower rate, bigger corpus needed. It is debated - so we keep it visible
+              and editable.
+            </p>
+            <code class="card__formula">yearly withdrawal = corpus x SWR</code>
+          </div>
+          <div class="card">
+            <span class="card__num">4</span>
+            <h3>Real vs nominal returns</h3>
+            <p>
+              A nominal return ignores inflation and flatters the result. We grow your money in
+              today's rupees using a real (after-inflation) return - the honest default. Toggle it
+              to see the cost.
+            </p>
+            <code class="card__formula">real = (1 + nominal) / (1 + inflation) - 1</code>
+          </div>
+          <div class="card">
+            <span class="card__num">5</span>
+            <h3>Sequence-of-returns risk</h3>
+            <p>
+              A run of bad early years hurts far more over a long retirement than a late one.
+              Retiring early means a longer drawdown, which argues for a lower, safer withdrawal
+              rate.
+            </p>
+            <code class="card__formula"
+              >each year in retirement: balance = balance x (1 + return) - spending</code
+            >
+          </div>
+          <div class="card">
+            <span class="card__num">6</span>
+            <h3>Compounding</h3>
+            <p>
+              Returns earning returns. Early on, most of your corpus is money you put in; later,
+              growth quietly overtakes contributions. The split bar under the chart shows exactly
+              when.
+            </p>
+            <code class="card__formula">future value = present x (1 + real return) ^ years</code>
+          </div>
+          <div class="card">
+            <span class="card__num">7</span>
+            <h3>Coast FIRE</h3>
+            <p>
+              The point where your invested money, left untouched, would grow into your freedom
+              number by 65 on its own. After it you only need to cover today's spending - the
+              pressure lifts.
+            </p>
+            <code class="card__formula"
+              >coast number = freedom number / (1 + real return) ^ (65 - age)</code
+            >
+          </div>
+          <div class="card">
+            <span class="card__num">8</span>
+            <h3>Why spending rules</h3>
+            <p>
+              Spending hits both sides of the maths: it sets your freedom number and frees up the
+              cash you invest. Push spending toward zero and your freedom number shrinks toward zero
+              too - which is exactly why the return slider barely matters when you spend very
+              little.
+            </p>
+            <code class="card__formula"
+              >freedom number = spending / rate (spend 0 -&gt; need 0)</code
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="shell prose">
+        <p class="kicker">The honest part</p>
+        <h2>How much can you safely withdraw?</h2>
+        <p>
+          Once you stop working, you live by selling a small slice of your investments each year.
+          The
+          <strong>safe withdrawal rate</strong> is how big that slice can be - as a percent of your pot
+          - without the money running out before you do.
+        </p>
+        <p>
+          For example, a 3% rate means you take 3% of your pot in the first year, then raise that
+          rupee amount with inflation every year after. At 3%, a pot of 3 crore lets you spend 9
+          lakh a year. Take out more and you risk running dry; take less and you need a bigger pot.
+        </p>
+
+        <h3 class="mini-h">A few words, decoded</h3>
+        <dl class="glossary">
+          <div>
+            <dt>Horizon</dt>
+            <dd>
+              How many years your retirement has to last. Retire at 45 and live to 90? That is a
+              45-year horizon.
+            </dd>
+          </div>
+          <div>
+            <dt>FIRE</dt>
+            <dd>
+              "Financial Independence, Retire Early" - saving enough that work becomes optional well
+              before the usual 60.
+            </dd>
+          </div>
+          <div>
+            <dt>Corpus / pot</dt>
+            <dd>Your total invested money - the "freedom number" this calculator shows you.</dd>
+          </div>
+        </dl>
+
+        <p>
+          Here is the catch: the <strong>longer your horizon, the lower your safe rate</strong>. A
+          30-year retirement can take a little more each year than a 50-year one, because the money
+          must stretch further and ride out more ups and downs. India's higher inflation pushes the
+          safe rate lower still - which is why a flat 4% (a US rule) is usually too generous here.
+        </p>
+
+        <h3 class="mini-h">A simple guide (everything is editable above)</h3>
+        <ul class="rates">
+          <li>
+            <b>2.5 - 3%</b><span>Retiring very early, around 45 or under - a 40+ year horizon</span>
+          </li>
+          <li>
+            <b>3 - 3.5%</b><span>A normal retirement around 60 - roughly a 30-year horizon</span>
+          </li>
+          <li>
+            <b>4%</b><span
+              >The famous US "4% rule" - built for the US, usually too high for India</span
+            >
+          </li>
+        </ul>
+        <p>
+          The clock starts you at a careful 3% (about 33 times your yearly spending) and lowers the
+          suggestion as your retirement gets longer. Indian planners such as freefincal advise the
+          same: assume higher inflation, and treat any rate as a health-check, not a promise.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="method" data-reveal>
+      <div class="shell prose">
+        <p class="kicker">How we calculate this</p>
+        <h2>Plain, tested code - no AI touches the maths</h2>
+        <p>
+          Your nest-egg target is your annual spending divided by your safe withdrawal rate. We grow
+          your savings one year at a time - compounding a real return and adding what you invest -
+          until the balance crosses that target. That crossing is your freedom age. Every figure is
+          deterministic code with an exhaustive test suite behind it - no AI guesses a single
+          number.
+        </p>
+        <div class="formula">
+          <code>freedom number = yearly spending / safe withdrawal rate</code>
+          <code>each year: balance = balance x (1 + real return) + what you invest</code>
+        </div>
+        <p>Figures were verified against primary sources on 22 June 2026:</p>
+        <ul class="sources">
+          <li>
+            Reserve Bank of India - the 4% (+/-2%) CPI inflation target and current inflation.
+          </li>
+          <li>NSE / AMFI and long-run Nifty data - Indian equity returns used for the default.</li>
+          <li>
+            Morningstar, "The State of Retirement Income: 2025" - the 3.9% base case and flexible
+            rates.
+          </li>
+          <li>William Bengen, "A Richer Retirement" (2025) - the revised 4.7% worst-case floor.</li>
+          <li>
+            Early Retirement Now - 3.0-3.5% guidance for very long (early-retirement) horizons.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="shell prose">
+        <p class="kicker">Your data</p>
+        <h2>Your numbers stay yours</h2>
+        <p>
+          The Freedom Clock has no server in the loop. Every calculation happens on your own device,
+          so your income, spending and savings are nobody's business but yours.
+        </p>
+        <ul class="checklist">
+          <li>All the maths runs in your browser - nothing is ever uploaded.</li>
+          <li>No account, no login, no cookie wall, and no tracking of your figures.</li>
+          <li>
+            The share link carries only the scenario numbers you choose to share - never your name.
+          </li>
+          <li>The full source is public on GitHub, so anyone can check exactly what it does.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section faq" data-reveal>
+      <div class="shell prose">
+        <h2>Questions</h2>
+        <details>
+          <summary>Is this financial advice?</summary>
+          <p>
+            No. It is an educational projection based on the assumptions you set. It shows and
+            explains a possibility - it does not promise an outcome. Markets are uncertain.
+          </p>
+        </details>
+        <details>
+          <summary>Why might my number differ from other calculators?</summary>
+          <p>
+            Most apply a flat 4% rate to a headline nominal return, ignoring inflation and the
+            longer horizon of early retirement. We default to real returns and a horizon-aware rate,
+            so the answer is more conservative - and more honest.
+          </p>
+        </details>
+        <details>
+          <summary>What return and inflation should I use for India?</summary>
+          <p>
+            Indian equity has historically returned more than Western markets, but so has inflation.
+            The honest lever is the real (after-inflation) return, which is what we grow your money
+            by. Every assumption is shown and editable, so you can use your own.
+          </p>
+        </details>
+        <details>
+          <summary>Do you store my data?</summary>
+          <p>No. There is no server in the loop. Everything is computed locally in your browser.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="shell prose">
+      <p class="disclaimer">
+        The Freedom Clock is for education only and is not financial advice. Projections are based
+        on the assumptions you choose; real returns vary and the future is uncertain. Consider
+        speaking with a SEBI-registered investment adviser before making decisions.
+      </p>
+    </div>
+
+    <footer class="footer">The Freedom Clock - free, private, and open about its math.</footer>
+  </main>
+
+  <script>
+    const els = document.querySelectorAll('[data-reveal]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+      );
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add('in-view'));
+    }
+  </script>
+</Base>

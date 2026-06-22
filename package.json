@@ -1,0 +1,39 @@
+{
+  "name": "the-freedom-clock",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Freedom Clock - find the age you could stop working and live off your investments, with honest, source-cited FIRE math.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sync": "astro sync",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/preact": "^5.1.5",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^6.4.8",
+    "preact": "^10.29.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@vitest/coverage-v8": "^4.1.9",
+    "eslint": "^10.5.0",
+    "eslint-plugin-astro": "^2.0.0",
+    "fast-check": "^4.8.0",
+    "prettier": "^3.8.4",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1",
+    "vitest": "^4.1.9"
+  }
+}

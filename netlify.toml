@@ -1,0 +1,28 @@
+# Netlify build + security configuration for The Freedom Clock.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Security headers. The app has no server, no third-party code, and no
+# script-injection sinks (URL params are only ever parsed as numbers, never
+# written to the DOM), so 'unsafe-inline' is allowed for the inline scripts
+# Astro uses to hydrate the page and for the dynamic inline styles the sliders
+# use. The remaining directives stay locked down.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=(), browsing-topics=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+
+# Hashed assets are immutable - cache them hard.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
